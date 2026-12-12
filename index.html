@@ -5,357 +5,319 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Ricko Development laver enkle og prisvenlige hjemmesider til private og mindre virksomheder.">
-    <meta name="theme-color" content="#111111">
-
     <title>Ricko Development | Små hjemmesider til gode priser</title>
-
     <link rel="icon" type="image/png" href="https://r2.fivemanage.com/2Vh0uyCKxLItiYi8F9syq/rickologo.png">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <header>
-        <a href="#" class="logo">RICKO<span>DEVELOPMENT</span></a>
-
-        <nav>
-            <a href="#services">Ydelser</a>
-            <a href="#projects">Projekter</a>
-            <a href="#about">Om mig</a>
-            <a href="#contact">Kontakt</a>
-        </nav>
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="#home" class="brand">Ricko <span>Development</span></a>
+            <nav class="main-nav">
+                <a href="#services">Ydelser</a>
+                <a href="#projects">Projekter</a>
+                <a href="#about">Om mig</a>
+                <a href="#contact">Kontakt</a>
+            </nav>
+        </div>
     </header>
 
     <main>
-
-        <section class="hero">
-            <h1>Små hjemmesider.<br><span>Gode priser.</span></h1>
-
-            <p class="intro">
-                Enkle hjemmesider til private
-                og mindre virksomheder.
-            </p>
-
-            <a href="#services" class="button">Se mine priser</a>
-        </section>
-
-        <section id="services" class="section">
-            <p class="eyebrow">HVAD JEG TILBYDER</p>
-            <h2>Mine ydelser</h2>
-
-            <div class="services">
-
-                <article class="service">
-                    <p class="price">100 kr.</p>
-                    <h3>Enkel infoside</h3>
-                    <p>En lille hjemmeside med information og kontaktoplysninger.</p>
-                </article>
-
-                <article class="service">
-                    <p class="price">200 kr.</p>
-                    <h3>Personlig portfolio</h3>
-                    <p>Præsentér dig selv, dine projekter og dine kontaktoplysninger.</p>
-                </article>
-
-                <article class="service">
-                    <p class="price">300 kr.</p>
-                    <h3>Lille virksomhedsside</h3>
-                    <p>En enkel hjemmeside med information om din virksomhed og dine ydelser.</p>
-                </article>
-
-            </div>
-
-            <p class="disclaimer">
-                Introduktionspriser for enkle standardløsninger.
-                Domæne og ekstra funktioner er ikke inkluderet.
-            </p>
-        </section>
-
-        <section id="projects" class="section projects">
-            <p class="eyebrow">MIT ARBEJDE</p>
-            <h2>Mine projekter</h2>
-
-            <p class="projects-intro">
-                Et udvalg af hjemmesider og designs,
-                jeg har arbejdet med. Klik på et projekt
-                for at se flere billeder.
-            </p>
-
-            <div class="projects-grid">
-
-                <button class="project-card" type="button" data-project="project-1">
-                    <div class="project-preview"></div>
-                    <div class="project-info">
-                        <p class="project-category">Webudvikling</p>
-                        <h3>Ricko Development</h3>
-                        <p>Min egen hjemmeside med fokus på design, ydelser og kontakt.</p>
-                        <span class="project-open">Se projektet ↗</span>
-                    </div>
-                </button>
-
-                <button class="project-card" type="button" data-project="project-2">
-                    <div class="project-preview"></div>
-                    <div class="project-info">
-                        <p class="project-category">Webdesign</p>
-                        <h3>Projekt 02</h3>
-                        <p>Et udvalg af billeder fra et hjemmeside- eller designprojekt.</p>
-                        <span class="project-open">Se projektet ↗</span>
-                    </div>
-                </button>
-
-                <button class="project-card" type="button" data-project="project-3">
-                    <div class="project-preview"></div>
-                    <div class="project-info">
-                        <p class="project-category">Udvikling</p>
-                        <h3>Projekt 03</h3>
-                        <p>Et udvalg af billeder fra et hjemmeside- eller udviklingsprojekt.</p>
-                        <span class="project-open">Se projektet ↗</span>
-                    </div>
-                </button>
-
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <p class="eyebrow">Websites til private og mindre virksomheder</p>
+                <h1>Små hjemmesider.<br><span>Gode priser.</span></h1>
+                <p class="hero-description">Jeg hjælper dig med at få en enkel og professionel hjemmeside, der præsenterer dig eller din virksomhed online.</p>
+                <a href="#services" class="button">Se mine priser</a>
             </div>
         </section>
 
-        <section id="about" class="section about">
-            <p class="eyebrow">OM MIG</p>
-            <h2>Hej, jeg er Ricko.</h2>
+        <section class="section services-section" id="services">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Det tilbyder jeg</p>
+                    <h2>En hjemmeside til dit behov</h2>
+                    <p>Enkle løsninger med fokus på det vigtigste.</p>
+                </div>
 
-            <p>
-                Jeg er IT-elev på Syddansk Erhvervsskole (SDE)
-                med interesse for webudvikling, programmering
-                og teknologi.
-            </p>
+                <div class="services-grid">
+                    <article class="service-card">
+                        <p class="service-price">100 kr.</p>
+                        <h3>Enkel infoside</h3>
+                        <p>En lille hjemmeside med information og kontaktoplysninger.</p>
+                    </article>
 
-            <p>
-                Med Ricko Development arbejder jeg på at lave
-                enkle hjemmesider, der er nemme at bruge og
-                til at betale.
-            </p>
+                    <article class="service-card">
+                        <p class="service-price">200 kr.</p>
+                        <h3>Personlig portfolio</h3>
+                        <p>Præsentér dig selv, dine projekter og dine kontaktoplysninger.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <p class="service-price">300 kr.</p>
+                        <h3>Lille virksomhedsside</h3>
+                        <p>En enkel hjemmeside med information om din virksomhed og dine ydelser.</p>
+                    </article>
+                </div>
+                <p class="price-note">Priserne er introduktionspriser for enkle standardløsninger. Domæne og ekstra funktioner er ikke inkluderet.</p>
+            </div>
         </section>
 
-        <section id="contact" class="section contact">
-            <p class="eyebrow">KONTAKT</p>
-            <h2>Skal vi lave din hjemmeside?</h2>
+        <section class="section projects-section" id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow">Udvalgte eksempler</p>
+                    <h2>Se hvad jeg kan lave</h2>
+                    <p>Her kan du se eksempler på de hjemmesider, jeg tilbyder.</p>
+                </div>
 
-            <p>
-                Send mig en besked, så vender jeg tilbage hurtigst muligt.
-            </p>
+                <div class="projects-grid">
+                    <button class="project-card" type="button" data-project="project-1" aria-label="Se flere billeder af den enkle infoside">
+                        <div class="project-image">
+                            <img src="" alt="Eksempel på en enkel infoside" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div>
+                                <span class="project-category">100 kr. · Enkel infoside</span>
+                                <h3>Enkel infoside</h3>
+                            </div>
+                            <span class="project-more">Se flere billeder <span aria-hidden="true">↗</span></span>
+                        </div>
+                    </button>
 
-            <form id="contact-form">
-                <input type="text" name="name" placeholder="Dit navn" autocomplete="name" required>
-                <input type="email" name="email" placeholder="Din e-mail" autocomplete="email" required>
-                <textarea name="message" placeholder="Fortæl lidt om din hjemmeside..." required></textarea>
+                    <button class="project-card" type="button" data-project="project-2" aria-label="Se flere billeder af den personlige portfolio">
+                        <div class="project-image">
+                            <img src="" alt="Eksempel på en personlig portfolio" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div>
+                                <span class="project-category">200 kr. · Personlig portfolio</span>
+                                <h3>Personlig portfolio</h3>
+                            </div>
+                            <span class="project-more">Se flere billeder <span aria-hidden="true">↗</span></span>
+                        </div>
+                    </button>
 
-                <button type="submit" class="button" id="submit-button">
-                    Send besked
-                </button>
-
-                <p id="form-status" aria-live="polite"></p>
-            </form>
+                    <button class="project-card" type="button" data-project="project-3" aria-label="Se flere billeder af den lille virksomhedsside">
+                        <div class="project-image">
+                            <img src="" alt="Eksempel på en lille virksomhedsside" loading="lazy">
+                        </div>
+                        <div class="project-info">
+                            <div>
+                                <span class="project-category">300 kr. · Lille virksomhedsside</span>
+                                <h3>Frisør – virksomhedsside</h3>
+                            </div>
+                            <span class="project-more">Se flere billeder <span aria-hidden="true">↗</span></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
         </section>
 
+        <section class="section about-section" id="about">
+            <div class="container about-content">
+                <div>
+                    <p class="eyebrow">Hvem står bag?</p>
+                    <h2>Om Ricko Development</h2>
+                </div>
+                <div class="about-text">
+                    <p>Jeg er IT-elev på Syddansk Erhvervsskole (SDE) med interesse for webudvikling, programmering og teknologi.</p>
+                    <p>Ricko Development er mit lille projekt, hvor jeg laver enkle hjemmesider til private og mindre virksomheder til overkommelige priser.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section contact-section" id="contact">
+            <div class="container contact-content">
+                <div class="section-heading">
+                    <p class="eyebrow">Skal vi lave noget sammen?</p>
+                    <h2>Kontakt mig</h2>
+                    <p>Har du brug for en enkel hjemmeside? Send mig en besked, så tager vi en snak om det.</p>
+                </div>
+
+                <form class="contact-form" id="contact-form">
+                    <div class="form-group">
+                        <label for="name">Navn</label>
+                        <input type="text" id="name" name="name" placeholder="Dit navn" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="Din e-mailadresse" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Besked</label>
+                        <textarea id="message" name="message" rows="5" placeholder="Fortæl kort, hvad du har brug for..." required></textarea>
+                    </div>
+
+                    <button class="button" type="submit" id="submit-button">Send besked</button>
+                    <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+                </form>
+
+                <a class="email-link" href="mailto:kontakt@rickodevelopment.dk">Eller send en e-mail direkte</a>
+            </div>
+        </section>
     </main>
 
-    <footer>
-        <p>© 2026 Ricko Development</p>
-        <p>Bygget af Ricko Development</p>
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a href="#home" class="brand">Ricko <span>Development</span></a>
+            <p>© <span id="current-year"></span> Ricko Development</p>
+        </div>
     </footer>
 
     <div class="gallery-modal" id="gallery-modal" aria-hidden="true">
-        <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+        <div class="gallery-backdrop" data-close-gallery></div>
+        <div class="gallery-dialog" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
             <div class="gallery-header">
                 <div>
-                    <p class="eyebrow">PROJEKTGALLERI</p>
+                    <p class="eyebrow">Projektgalleri</p>
                     <h2 id="gallery-title">Projekt</h2>
-                    <p id="gallery-count"></p>
                 </div>
-
-                <button class="gallery-close" id="gallery-close" type="button" aria-label="Luk galleri">
-                    &times;
-                </button>
+                <button class="gallery-close" type="button" aria-label="Luk galleri" data-close-gallery>×</button>
             </div>
-
-            <div class="gallery-content" id="gallery-content">
-                <p class="gallery-message">Indlæser billeder...</p>
-            </div>
+            <div class="gallery-grid" id="gallery-grid"></div>
         </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
     <script>
         emailjs.init({
             publicKey: "KgoVLmRrnmZZgjRpJ"
+        });
+
+        const projectNames = {
+            "project-1": "Enkel infoside",
+            "project-2": "Personlig portfolio",
+            "project-3": "Frisør – virksomhedsside"
+        };
+
+        const projectCards = document.querySelectorAll(".project-card");
+        const galleryModal = document.getElementById("gallery-modal");
+        const galleryGrid = document.getElementById("gallery-grid");
+        const galleryTitle = document.getElementById("gallery-title");
+        const closeGalleryButtons = document.querySelectorAll("[data-close-gallery]");
+
+        async function getProjectImages(project) {
+            const response = await fetch(`${project}/images.json`);
+
+            if (!response.ok) {
+                throw new Error("Projektets billedliste kunne ikke indlæses.");
+            }
+
+            const images = await response.json();
+
+            if (!Array.isArray(images)) {
+                throw new Error("Billedlisten har et ugyldigt format.");
+            }
+
+            return images;
+        }
+
+        async function loadProjectPreviews() {
+            for (const card of projectCards) {
+                const project = card.dataset.project;
+                const image = card.querySelector(".project-image img");
+
+                try {
+                    const images = await getProjectImages(project);
+
+                    if (images.length > 0) {
+                        image.src = `${project}/${images[0]}`;
+                    } else {
+                        image.alt = "Der er endnu ikke tilføjet billeder til dette projekt.";
+                    }
+                } catch {
+                    image.alt = "Projektbilledet kunne ikke indlæses.";
+                    card.classList.add("project-unavailable");
+                }
+            }
+        }
+
+        async function openGallery(project) {
+            galleryTitle.textContent = projectNames[project] || "Projekt";
+            galleryGrid.innerHTML = '<p class="gallery-message">Billeder indlæses...</p>';
+            galleryModal.classList.add("is-open");
+            galleryModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("modal-open");
+
+            try {
+                const images = await getProjectImages(project);
+                galleryGrid.innerHTML = "";
+
+                if (images.length === 0) {
+                    galleryGrid.innerHTML = '<p class="gallery-message">Der er endnu ikke tilføjet billeder til dette projekt.</p>';
+                    return;
+                }
+
+                images.forEach((filename, index) => {
+                    const figure = document.createElement("figure");
+                    const image = document.createElement("img");
+
+                    image.src = `${project}/${filename}`;
+                    image.alt = `${projectNames[project]} – billede ${index + 1}`;
+                    image.loading = "lazy";
+
+                    figure.appendChild(image);
+                    galleryGrid.appendChild(figure);
+                });
+            } catch {
+                galleryGrid.innerHTML = '<p class="gallery-message">Billederne kunne ikke indlæses. Prøv igen senere.</p>';
+            }
+        }
+
+        function closeGallery() {
+            galleryModal.classList.remove("is-open");
+            galleryModal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("modal-open");
+        }
+
+        projectCards.forEach(card => {
+            card.addEventListener("click", () => {
+                openGallery(card.dataset.project);
+            });
+        });
+
+        closeGalleryButtons.forEach(button => {
+            button.addEventListener("click", closeGallery);
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && galleryModal.classList.contains("is-open")) {
+                closeGallery();
+            }
         });
 
         const contactForm = document.getElementById("contact-form");
         const submitButton = document.getElementById("submit-button");
         const formStatus = document.getElementById("form-status");
 
-        contactForm.addEventListener("submit", function(event) {
+        contactForm.addEventListener("submit", async event => {
             event.preventDefault();
 
             submitButton.disabled = true;
             submitButton.textContent = "Sender...";
             formStatus.textContent = "";
+            formStatus.className = "form-status";
 
-            emailjs.sendForm(
-                "service_40480xl",
-                "template_k9h1es8",
-                this
-            ).then(() => {
-                formStatus.textContent =
-                    "Tak for din henvendelse! Jeg vender tilbage hurtigst muligt.";
-
+            try {
+                await emailjs.sendForm("service_40480xl", "template_k9h1es8", contactForm);
+                formStatus.textContent = "Tak for din henvendelse! Jeg vender tilbage hurtigst muligt.";
+                formStatus.classList.add("success");
                 contactForm.reset();
-            }).catch((error) => {
-                console.error("EmailJS fejl:", error);
-
-                formStatus.textContent =
-                    "Beskeden kunne ikke sendes. Prøv igen senere.";
-            }).finally(() => {
+            } catch {
+                formStatus.textContent = "Beskeden kunne ikke sendes. Prøv igen senere.";
+                formStatus.classList.add("error");
+            } finally {
                 submitButton.disabled = false;
                 submitButton.textContent = "Send besked";
-            });
-        });
-
-        const projectCards = document.querySelectorAll(".project-card");
-        const galleryModal = document.getElementById("gallery-modal");
-        const galleryClose = document.getElementById("gallery-close");
-        const galleryTitle = document.getElementById("gallery-title");
-        const galleryCount = document.getElementById("gallery-count");
-        const galleryContent = document.getElementById("gallery-content");
-
-        let previousFocus = null;
-
-        async function getProjectImages(project) {
-            const response = await fetch(`${project}/images.json`);
-
-            if (!response.ok) {
-                throw new Error("Projektets billedliste kunne ikke findes.");
-            }
-
-            const images = await response.json();
-
-            if (!Array.isArray(images) || images.length === 0) {
-                throw new Error("Projektet indeholder ingen billeder.");
-            }
-
-            return images.filter(image =>
-                typeof image === "string" && image.trim() !== ""
-            );
-        }
-
-        function openGallery() {
-            previousFocus = document.activeElement;
-            galleryModal.classList.add("active");
-            galleryModal.setAttribute("aria-hidden", "false");
-            document.body.classList.add("gallery-open");
-            galleryClose.focus();
-        }
-
-        function closeGallery() {
-            galleryModal.classList.remove("active");
-            galleryModal.setAttribute("aria-hidden", "true");
-            document.body.classList.remove("gallery-open");
-
-            if (previousFocus) {
-                previousFocus.focus();
-            }
-        }
-
-        async function loadPreviews() {
-            for (const card of projectCards) {
-                const project = card.dataset.project;
-                const preview = card.querySelector(".project-preview");
-
-                try {
-                    const images = await getProjectImages(project);
-                    preview.innerHTML = "";
-
-                    images.slice(0, 3).forEach((image, index) => {
-                        const img = document.createElement("img");
-                        img.src = `${project}/${image}`;
-                        img.alt = `Forhåndsvisning ${index + 1} af ${project}`;
-                        img.loading = "lazy";
-
-                        preview.appendChild(img);
-                    });
-
-                    if (images.length < 3) {
-                        for (let i = images.length; i < 3; i++) {
-                            const empty = document.createElement("div");
-                            empty.className = "preview-empty";
-                            preview.appendChild(empty);
-                        }
-                    }
-                } catch (error) {
-                    console.error(`Fejl ved ${project}:`, error);
-                    preview.innerHTML = '<div class="preview-error">Billeder kunne ikke indlæses</div>';
-                }
-            }
-        }
-
-        projectCards.forEach(card => {
-            card.addEventListener("click", async () => {
-                const project = card.dataset.project;
-
-                galleryTitle.textContent = card.querySelector("h3").textContent;
-                galleryCount.textContent = "";
-                galleryContent.innerHTML = '<p class="gallery-message">Indlæser billeder...</p>';
-
-                openGallery();
-
-                try {
-                    const images = await getProjectImages(project);
-
-                    if (images.length === 0) {
-                        throw new Error("Ingen gyldige billeder fundet.");
-                    }
-
-                    galleryCount.textContent = `${images.length} billeder`;
-                    galleryContent.innerHTML = "";
-
-                    images.forEach((image, index) => {
-                        const figure = document.createElement("figure");
-                        figure.className = "gallery-item";
-
-                        const img = document.createElement("img");
-                        img.src = `${project}/${image}`;
-                        img.alt = `Billede ${index + 1} fra ${galleryTitle.textContent}`;
-                        img.loading = "lazy";
-
-                        const caption = document.createElement("figcaption");
-                        caption.textContent = `Billede ${index + 1}`;
-
-                        figure.appendChild(img);
-                        figure.appendChild(caption);
-                        galleryContent.appendChild(figure);
-                    });
-                } catch (error) {
-                    console.error(error);
-                    galleryContent.innerHTML =
-                        '<p class="gallery-message">Billederne kunne ikke indlæses. Kontrollér projektmappen og images.json.</p>';
-                }
-            });
-        });
-
-        galleryClose.addEventListener("click", closeGallery);
-
-        galleryModal.addEventListener("click", event => {
-            if (event.target === galleryModal) {
-                closeGallery();
             }
         });
 
-        document.addEventListener("keydown", event => {
-            if (event.key === "Escape" && galleryModal.classList.contains("active")) {
-                closeGallery();
-            }
-        });
+        document.getElementById("current-year").textContent = new Date().getFullYear();
 
-        loadPreviews();
+        loadProjectPreviews();
     </script>
-
 </body>
 </html>
