@@ -74,14 +74,26 @@
             </p>
         </section>
 
-        <section id="contact" class="section contact">
-            <p class="eyebrow">KONTAKT</p>
-            <h2>Skal jeg lave din hjemmeside?</h2>
-            <p>Kontakt mig, hvis du har brug for en enkel hjemmeside.</p>
-            <a href="mailto:kontakt@rickodevelopment.dk?subject=Forespørgsel%20om%20hjemmeside" class="button">
-                Send en e-mail
-            </a>
-        </section>
+        
+    <section id="contact" class="section contact">
+        <p class="eyebrow">KONTAKT</p>
+        <h2>Skal vi lave din hjemmeside?</h2>
+        <p>Send mig en besked, så vender jeg tilbage hurtigst muligt.</p>
+
+        <form action="https://formsubmit.co/kontakt@rickodevelopment.dk" method="POST">
+            <input type="hidden" name="_subject" value="Ny forespørgsel fra Ricko Development">
+            <input type="hidden" name="_captcha" value="true">
+
+            <input type="text" name="name" placeholder="Dit navn" required>
+
+            <input type="email" name="email" placeholder="Din e-mail" required>
+
+            <textarea name="message" placeholder="Fortæl lidt om din hjemmeside..." required></textarea>
+
+            <button type="submit" class="button">Send besked</button>
+        </form>
+    </section>
+
     </main>
 
     <footer>
