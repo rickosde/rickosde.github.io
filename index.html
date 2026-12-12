@@ -85,18 +85,16 @@
 
             <p class="projects-intro">
                 Et udvalg af hjemmesider og designs,
-                jeg har arbejdet med.
+                jeg har arbejdet med. Klik på et projekt
+                for at se flere billeder.
             </p>
 
             <div class="projects-grid">
 
-                <article class="project-card">
+                <button class="project-card" type="button" data-project="project-1">
                     <div class="project-image">
-                        <img
-                            src="https://placehold.co/1200x800/171717/ffffff?text=Ricko+Development"
-                            alt="Ricko Development hjemmeside"
-                            loading="lazy"
-                        >
+                        <img src="" alt="Forhåndsvisning af Ricko Development" loading="lazy">
+                        <span class="project-placeholder">Projekt 01</span>
                     </div>
 
                     <div class="project-info">
@@ -106,8 +104,43 @@
                             Min egen hjemmeside med fokus på et enkelt
                             design, præsentation af ydelser og kontakt.
                         </p>
+                        <span class="project-open">Se projektet <span>↗</span></span>
                     </div>
-                </article>
+                </button>
+
+                <button class="project-card" type="button" data-project="project-2">
+                    <div class="project-image">
+                        <img src="" alt="Forhåndsvisning af projekt 02" loading="lazy">
+                        <span class="project-placeholder">Projekt 02</span>
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-category">Webdesign</p>
+                        <h3>Projekt 02</h3>
+                        <p>
+                            Et udvalg af billeder fra et
+                            hjemmeside- eller designprojekt.
+                        </p>
+                        <span class="project-open">Se projektet <span>↗</span></span>
+                    </div>
+                </button>
+
+                <button class="project-card" type="button" data-project="project-3">
+                    <div class="project-image">
+                        <img src="" alt="Forhåndsvisning af projekt 03" loading="lazy">
+                        <span class="project-placeholder">Projekt 03</span>
+                    </div>
+
+                    <div class="project-info">
+                        <p class="project-category">Udvikling</p>
+                        <h3>Projekt 03</h3>
+                        <p>
+                            Et udvalg af billeder fra et
+                            hjemmeside- eller udviklingsprojekt.
+                        </p>
+                        <span class="project-open">Se projektet <span>↗</span></span>
+                    </div>
+                </button>
 
             </div>
         </section>
@@ -179,6 +212,26 @@
         <p>Bygget af Ricko Development</p>
     </footer>
 
+    <div class="gallery-modal" id="gallery-modal" aria-hidden="true">
+        <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="gallery-title">
+            <div class="gallery-header">
+                <div>
+                    <p class="eyebrow">PROJEKTGALLERI</p>
+                    <h2 id="gallery-title">Projekt</h2>
+                    <p id="gallery-count"></p>
+                </div>
+
+                <button class="gallery-close" id="gallery-close" type="button" aria-label="Luk galleri">
+                    &times;
+                </button>
+            </div>
+
+            <div class="gallery-content" id="gallery-content">
+                <p class="gallery-message">Indlæser billeder...</p>
+            </div>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
     <script>
@@ -215,6 +268,129 @@
                 submitButton.disabled = false;
                 submitButton.textContent = "Send besked";
             });
+        });
+
+        const projectCards = document.querySelectorAll(".project-card");
+        const galleryModal = document.getElementById("gallery-modal");
+        const galleryClose = document.getElementById("gallery-close");
+        const galleryTitle = document.getElementById("gallery-title");
+        const galleryCount = document.getElementById("gallery-count");
+        const galleryContent = document.getElementById("gallery-content");
+
+        let previousFocus = null;
+
+        async function loadProjectImages(project, card) {
+            const response = await fetch(`${project}/images.json`);
+
+            if (!response.ok) {
+                throw new Error("Projektets billedliste kunne ikke findes.");
+            }
+
+            const images = await response.json();
+
+            if (!Array.isArray(images) || images.length === 0) {
+                throw new Error("Der er ingen billeder i dette projekt.");
+            }
+
+            const validImages = images.filter(image =>
+                typeof image === "string" && image.trim() !== ""
+            );
+
+            if (validImages.length === 0) {
+                throw new Error("Projektet indeholder ingen gyldige billednavne.");
+            }
+
+            const preview = card.querySelector(".project-image img");
+            const placeholder = card.querySelector(".project-placeholder");
+
+            if (preview && !preview.src.includes(validImages[0])) {
+                preview.src = `${project}/${validImages[0]}`;
+                preview.alt = `Forhåndsvisning af ${project}`;
+                preview.hidden = false;
+
+                preview.addEventListener("load", () => {
+                    placeholder.hidden = true;
+                }, { once: true });
+
+                preview.addEventListener("error", () => {
+                    preview.hidden = true;
+                    placeholder.hidden = false;
+                }, { once: true });
+            }
+
+            return validImages;
+        }
+
+        function openGallery() {
+            previousFocus = document.activeElement;
+            galleryModal.classList.add("active");
+            galleryModal.setAttribute("aria-hidden", "false");
+            document.body.classList.add("gallery-open");
+            galleryClose.focus();
+        }
+
+        function closeGallery() {
+            galleryModal.classList.remove("active");
+            galleryModal.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("gallery-open");
+
+            if (previousFocus) {
+                previousFocus.focus();
+            }
+        }
+
+        projectCards.forEach(card => {
+            card.addEventListener("click", async () => {
+                const project = card.dataset.project;
+
+                galleryTitle.textContent = card.querySelector("h3").textContent;
+                galleryCount.textContent = "";
+                galleryContent.innerHTML = '<p class="gallery-message">Indlæser billeder...</p>';
+
+                openGallery();
+
+                try {
+                    const images = await loadProjectImages(project, card);
+
+                    galleryCount.textContent = `${images.length} billeder`;
+                    galleryContent.innerHTML = "";
+
+                    images.forEach((image, index) => {
+                        const figure = document.createElement("figure");
+                        figure.className = "gallery-item";
+
+                        const img = document.createElement("img");
+                        img.src = `${project}/${image}`;
+                        img.alt = `Billede ${index + 1} fra ${galleryTitle.textContent}`;
+                        img.loading = "lazy";
+
+                        const caption = document.createElement("figcaption");
+                        caption.textContent = `Billede ${index + 1}`;
+
+                        figure.appendChild(img);
+                        figure.appendChild(caption);
+                        galleryContent.appendChild(figure);
+                    });
+                } catch (error) {
+                    console.error(error);
+                    galleryContent.innerHTML =
+                        '<p class="gallery-message">Billederne kunne ikke indlæses. Kontrollér projektmappen og images.json.</p>';
+                }
+            });
+        });
+
+        galleryClose.addEventListener("click", closeGallery);
+
+        galleryModal.addEventListener("click", event => {
+            if (event.target === galleryModal) {
+                closeGallery();
+            }
+        });
+
+        document.addEventListener("keydown", event => {
+            if (event.key === "Escape" && galleryModal.classList.contains("active")) {
+                closeGallery();
+            }
         });
     </script>
 
