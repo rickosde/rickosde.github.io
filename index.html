@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="da">
 <head>
@@ -47,28 +48,19 @@
                 <article class="service">
                     <p class="price">100 kr.</p>
                     <h3>Enkel infoside</h3>
-                    <p>
-                        En lille hjemmeside med information
-                        og kontaktoplysninger.
-                    </p>
+                    <p>En lille hjemmeside med information og kontaktoplysninger.</p>
                 </article>
 
                 <article class="service">
                     <p class="price">200 kr.</p>
                     <h3>Personlig portfolio</h3>
-                    <p>
-                        Præsentér dig selv, dine projekter
-                        og dine kontaktoplysninger.
-                    </p>
+                    <p>Præsentér dig selv, dine projekter og dine kontaktoplysninger.</p>
                 </article>
 
                 <article class="service">
                     <p class="price">300 kr.</p>
                     <h3>Lille virksomhedsside</h3>
-                    <p>
-                        En enkel hjemmeside med information
-                        om din virksomhed og dine ydelser.
-                    </p>
+                    <p>En enkel hjemmeside med information om din virksomhed og dine ydelser.</p>
                 </article>
 
             </div>
@@ -92,53 +84,32 @@
             <div class="projects-grid">
 
                 <button class="project-card" type="button" data-project="project-1">
-                    <div class="project-image">
-                        <img src="" alt="Forhåndsvisning af Ricko Development" loading="lazy">
-                        <span class="project-placeholder">Projekt 01</span>
-                    </div>
-
+                    <div class="project-preview"></div>
                     <div class="project-info">
                         <p class="project-category">Webudvikling</p>
                         <h3>Ricko Development</h3>
-                        <p>
-                            Min egen hjemmeside med fokus på et enkelt
-                            design, præsentation af ydelser og kontakt.
-                        </p>
-                        <span class="project-open">Se projektet <span>↗</span></span>
+                        <p>Min egen hjemmeside med fokus på design, ydelser og kontakt.</p>
+                        <span class="project-open">Se projektet ↗</span>
                     </div>
                 </button>
 
                 <button class="project-card" type="button" data-project="project-2">
-                    <div class="project-image">
-                        <img src="" alt="Forhåndsvisning af projekt 02" loading="lazy">
-                        <span class="project-placeholder">Projekt 02</span>
-                    </div>
-
+                    <div class="project-preview"></div>
                     <div class="project-info">
                         <p class="project-category">Webdesign</p>
                         <h3>Projekt 02</h3>
-                        <p>
-                            Et udvalg af billeder fra et
-                            hjemmeside- eller designprojekt.
-                        </p>
-                        <span class="project-open">Se projektet <span>↗</span></span>
+                        <p>Et udvalg af billeder fra et hjemmeside- eller designprojekt.</p>
+                        <span class="project-open">Se projektet ↗</span>
                     </div>
                 </button>
 
                 <button class="project-card" type="button" data-project="project-3">
-                    <div class="project-image">
-                        <img src="" alt="Forhåndsvisning af projekt 03" loading="lazy">
-                        <span class="project-placeholder">Projekt 03</span>
-                    </div>
-
+                    <div class="project-preview"></div>
                     <div class="project-info">
                         <p class="project-category">Udvikling</p>
                         <h3>Projekt 03</h3>
-                        <p>
-                            Et udvalg af billeder fra et
-                            hjemmeside- eller udviklingsprojekt.
-                        </p>
-                        <span class="project-open">Se projektet <span>↗</span></span>
+                        <p>Et udvalg af billeder fra et hjemmeside- eller udviklingsprojekt.</p>
+                        <span class="project-open">Se projektet ↗</span>
                     </div>
                 </button>
 
@@ -171,33 +142,11 @@
             </p>
 
             <form id="contact-form">
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Dit navn"
-                    autocomplete="name"
-                    required
-                >
+                <input type="text" name="name" placeholder="Dit navn" autocomplete="name" required>
+                <input type="email" name="email" placeholder="Din e-mail" autocomplete="email" required>
+                <textarea name="message" placeholder="Fortæl lidt om din hjemmeside..." required></textarea>
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Din e-mail"
-                    autocomplete="email"
-                    required
-                >
-
-                <textarea
-                    name="message"
-                    placeholder="Fortæl lidt om din hjemmeside..."
-                    required
-                ></textarea>
-
-                <button
-                    type="submit"
-                    class="button"
-                    id="submit-button"
-                >
+                <button type="submit" class="button" id="submit-button">
                     Send besked
                 </button>
 
@@ -279,7 +228,7 @@
 
         let previousFocus = null;
 
-        async function loadProjectImages(project, card) {
+        async function getProjectImages(project) {
             const response = await fetch(`${project}/images.json`);
 
             if (!response.ok) {
@@ -289,36 +238,12 @@
             const images = await response.json();
 
             if (!Array.isArray(images) || images.length === 0) {
-                throw new Error("Der er ingen billeder i dette projekt.");
+                throw new Error("Projektet indeholder ingen billeder.");
             }
 
-            const validImages = images.filter(image =>
+            return images.filter(image =>
                 typeof image === "string" && image.trim() !== ""
             );
-
-            if (validImages.length === 0) {
-                throw new Error("Projektet indeholder ingen gyldige billednavne.");
-            }
-
-            const preview = card.querySelector(".project-image img");
-            const placeholder = card.querySelector(".project-placeholder");
-
-            if (preview && !preview.src.includes(validImages[0])) {
-                preview.src = `${project}/${validImages[0]}`;
-                preview.alt = `Forhåndsvisning af ${project}`;
-                preview.hidden = false;
-
-                preview.addEventListener("load", () => {
-                    placeholder.hidden = true;
-                }, { once: true });
-
-                preview.addEventListener("error", () => {
-                    preview.hidden = true;
-                    placeholder.hidden = false;
-                }, { once: true });
-            }
-
-            return validImages;
         }
 
         function openGallery() {
@@ -339,6 +264,38 @@
             }
         }
 
+        async function loadPreviews() {
+            for (const card of projectCards) {
+                const project = card.dataset.project;
+                const preview = card.querySelector(".project-preview");
+
+                try {
+                    const images = await getProjectImages(project);
+                    preview.innerHTML = "";
+
+                    images.slice(0, 3).forEach((image, index) => {
+                        const img = document.createElement("img");
+                        img.src = `${project}/${image}`;
+                        img.alt = `Forhåndsvisning ${index + 1} af ${project}`;
+                        img.loading = "lazy";
+
+                        preview.appendChild(img);
+                    });
+
+                    if (images.length < 3) {
+                        for (let i = images.length; i < 3; i++) {
+                            const empty = document.createElement("div");
+                            empty.className = "preview-empty";
+                            preview.appendChild(empty);
+                        }
+                    }
+                } catch (error) {
+                    console.error(`Fejl ved ${project}:`, error);
+                    preview.innerHTML = '<div class="preview-error">Billeder kunne ikke indlæses</div>';
+                }
+            }
+        }
+
         projectCards.forEach(card => {
             card.addEventListener("click", async () => {
                 const project = card.dataset.project;
@@ -350,7 +307,11 @@
                 openGallery();
 
                 try {
-                    const images = await loadProjectImages(project, card);
+                    const images = await getProjectImages(project);
+
+                    if (images.length === 0) {
+                        throw new Error("Ingen gyldige billeder fundet.");
+                    }
 
                     galleryCount.textContent = `${images.length} billeder`;
                     galleryContent.innerHTML = "";
@@ -392,6 +353,8 @@
                 closeGallery();
             }
         });
+
+        loadPreviews();
     </script>
 
 </body>
