@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="da">
 <head>
@@ -18,12 +19,15 @@
 
         <nav>
             <a href="#services">Ydelser</a>
+            <a href="#projects">Projekter</a>
             <a href="#about">Om mig</a>
             <a href="#contact">Kontakt</a>
         </nav>
     </header>
 
     <main>
+
+        <!-- HERO -->
 
         <section class="hero">
             <h1>Små hjemmesider.<br><span>Gode priser.</span></h1>
@@ -36,6 +40,9 @@
             <a href="#services" class="button">Se mine priser</a>
         </section>
 
+
+        <!-- SERVICES -->
+
         <section id="services" class="section">
             <p class="eyebrow">HVAD JEG TILBYDER</p>
             <h2>Mine ydelser</h2>
@@ -45,19 +52,28 @@
                 <article class="service">
                     <p class="price">100 kr.</p>
                     <h3>Enkel infoside</h3>
-                    <p>En lille hjemmeside med information og kontaktoplysninger.</p>
+                    <p>
+                        En lille hjemmeside med information
+                        og kontaktoplysninger.
+                    </p>
                 </article>
 
                 <article class="service">
                     <p class="price">200 kr.</p>
                     <h3>Personlig portfolio</h3>
-                    <p>Præsentér dig selv, dine projekter og dine kontaktoplysninger.</p>
+                    <p>
+                        Præsentér dig selv, dine projekter
+                        og dine kontaktoplysninger.
+                    </p>
                 </article>
 
                 <article class="service">
                     <p class="price">300 kr.</p>
                     <h3>Lille virksomhedsside</h3>
-                    <p>En enkel hjemmeside med information om din virksomhed og dine ydelser.</p>
+                    <p>
+                        En enkel hjemmeside med information
+                        om din virksomhed og dine ydelser.
+                    </p>
                 </article>
 
             </div>
@@ -67,6 +83,74 @@
                 Domæne og ekstra funktioner er ikke inkluderet.
             </p>
         </section>
+
+
+        <!-- PROJECTS / SHOWCASE -->
+
+        <section id="projects" class="section projects">
+            <p class="eyebrow">MIT ARBEJDE</p>
+            <h2>Mine projekter</h2>
+
+            <p class="projects-intro">
+                Her kan du se nogle af de hjemmesider,
+                jeg har arbejdet med.
+            </p>
+
+            <div class="projects-grid">
+
+                <article class="project-card">
+
+                    <a
+                        href="https://rickodevelopment.dk/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="project-image"
+                    >
+                        <img
+                            src="https://placehold.co/900x600/171717/ffffff?text=Ricko+Development"
+                            alt="Ricko Development hjemmeside"
+                            loading="lazy"
+                        >
+
+                        <span class="project-view">
+                            Se hjemmeside ↗
+                        </span>
+                    </a>
+
+                    <div class="project-info">
+                        <p class="project-category">Webudvikling</p>
+
+                        <h3>Ricko Development</h3>
+
+                        <p>
+                            Min egen hjemmeside, hvor jeg præsenterer
+                            mine ydelser og gør det muligt for kunder
+                            at kontakte mig.
+                        </p>
+
+                        <a
+                            href="https://rickodevelopment.dk/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Besøg hjemmeside ↗
+                        </a>
+                    </div>
+
+                </article>
+
+                <!--
+                    TILFØJ FLERE PROJEKTER HER.
+
+                    Kopiér en project-card og indsæt den her.
+                    Skift billede, navn, beskrivelse og link.
+                -->
+
+            </div>
+        </section>
+
+
+        <!-- ABOUT -->
 
         <section id="about" class="section about">
             <p class="eyebrow">OM MIG</p>
@@ -84,6 +168,9 @@
                 til at betale.
             </p>
         </section>
+
+
+        <!-- CONTACT -->
 
         <section id="contact" class="section contact">
             <p class="eyebrow">KONTAKT</p>
@@ -117,7 +204,11 @@
                     required
                 ></textarea>
 
-                <button type="submit" class="button" id="submit-button">
+                <button
+                    type="submit"
+                    class="button"
+                    id="submit-button"
+                >
                     Send besked
                 </button>
 
@@ -128,10 +219,16 @@
 
     </main>
 
+
+    <!-- FOOTER -->
+
     <footer>
         <p>© 2026 Ricko Development</p>
         <p>Bygget af Ricko Development</p>
     </footer>
+
+
+    <!-- EMAILJS -->
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 
