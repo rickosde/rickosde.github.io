@@ -75,25 +75,27 @@
         </section>
 
         
+    
     <section id="contact" class="section contact">
         <p class="eyebrow">KONTAKT</p>
         <h2>Skal vi lave din hjemmeside?</h2>
         <p>Send mig en besked, så vender jeg tilbage hurtigst muligt.</p>
 
-        <form action="https://formsubmit.co/c0d0e0e3a22ec2f11ae3782b5ae8c104" method="POST">
-            <input type="hidden" name="_subject" value="Ny kundeforespørgsel – Ricko Development">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="true">
-
+        <form id="contact-form">
             <input type="text" name="name" placeholder="Dit navn" required>
 
             <input type="email" name="email" placeholder="Din e-mail" required>
 
             <textarea name="message" placeholder="Fortæl lidt om din hjemmeside..." required></textarea>
 
-            <button type="submit" class="button">Send besked</button>
+            <button type="submit" class="button" id="submit-button">
+                Send besked
+            </button>
+
+            <p id="form-status" aria-live="polite"></p>
         </form>
     </section>
+
 
     </main>
 
